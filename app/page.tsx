@@ -1,3 +1,4 @@
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import { FC } from 'react';
 import Link from 'next/link';
 
@@ -15,8 +16,16 @@ const Home: FC = () => {
       <button>Get Started</button>
       </Link>
 
-      {/* change all this nonsense above :)*/}
-    </div>
+        {/* change all this nonsense above :)*/}
+
+        <LoadingSpinner
+          size="medium"
+          color="#FF00FF
+      "
+        />
+
+        {/* testing the spinner */}
+      </div>
   );
 };
 
