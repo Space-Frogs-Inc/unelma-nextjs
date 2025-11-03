@@ -1,5 +1,32 @@
 'use client';
 
+export const Map = ({
+  location = 'Viru väljak 10111 Tallinn, Estonia',
+  zoom = 15,
+}: {
+  location?: string;
+  zoom?: number;
+}) => {
+  return (
+    <div>
+      <iframe
+        title={`Unelma Estonian ${location}`}
+        width="100%"
+        height="400px"
+        loading="lazy"
+        style={{ border: 0 }}
+        allowFullScreen
+        referrerPolicy="no-referrer-when-downgrade"
+        src={`https://www.google.com/maps?q=${encodeURIComponent(
+          location
+        )}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`}
+      ></iframe>
+    </div>
+  );
+};
+
+/*'use client';
+
 import { GoogleMap, Marker } from '@react-google-maps/api';
 
 const defaultMapContainerStyle = {
@@ -49,3 +76,4 @@ export const MapComponent = () => {
     </div>
   );
 };
+*/

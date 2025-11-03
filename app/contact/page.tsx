@@ -3,6 +3,28 @@ import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
 import NewsletterForm from '@/components/ContactPage/NewsletterForm/NewsletterForm';
 import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLinks';
 import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
+/*import { MapProvider } from '@/providers/mapProvider';
+import { MapWrapper} from '@/components/Map/map';*/
+import { Map } from '@/components/Map/Map';
+
+export default function Contact() {
+  return (
+    <div>
+      <p>This is contact page</p>
+      <ContactInfo />
+      <h2>Contact Unelma</h2>
+      <ContactForm />
+      <NewsletterForm />
+      <Map />
+    </div>
+  );
+}
+
+/*'use client';
+import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
+import NewsletterForm from '@/components/ContactPage/NewsletterForm/NewsletterForm';
+import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLinks';
+import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
 import { MapProvider } from '@/providers/mapProvider';
 import { MapComponent } from '@/components/Map/map';
 
@@ -20,4 +42,4 @@ export default function Contact() {
       </MapProvider>
     </div>
   );
-}
+}*/

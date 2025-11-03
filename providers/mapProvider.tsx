@@ -1,5 +1,4 @@
-
-'use client';
+/*'use client';
 
 import { Libraries, useJsApiLoader } from '@react-google-maps/api';
 import { ReactNode } from 'react';
@@ -18,4 +17,4 @@ export function MapProvider({ children }: { children: ReactNode }) {
   if(!scriptLoaded) return <p>Map Script is loading ...</p>
 
   return children;
-}
+}*/
