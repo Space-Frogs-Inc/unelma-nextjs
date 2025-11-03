@@ -9,8 +9,8 @@ const defaultMapContainerStyle = {
 };
 
 const defaultMapCenter = {
-  lat: 40,
-  lng: 25,
+  lat: 35.8799866,
+  lng: 76.5048004,
 };
 
 const defaultMapZoom = 2.5;
@@ -22,7 +22,7 @@ const defaultMapOptions = {
   mapTypeId: 'roadmap',
 };
 
-const locations = [
+const mapLocations = [
   { name: 'Tallinn, Estonia', position: { lat: 59.437, lng: 24.7536 } },
   { name: 'Espoo, Finland', position: { lat: 60.2055, lng: 24.6559 } },
   { name: 'Colorado, USA', position: { lat: 39.5501, lng: -105.7821 } },
@@ -38,8 +38,12 @@ export const MapComponent = () => {
         zoom={defaultMapZoom}
         options={defaultMapOptions}
       >
-        {locations.map(loc => (
-          <Marker key={loc.name} position={loc.position} title={loc.name} />
+        {mapLocations.map(location => (
+          <Marker
+            key={location.name}
+            position={location.position}
+            title={location.name}
+          />
         ))}
       </GoogleMap>
     </div>
