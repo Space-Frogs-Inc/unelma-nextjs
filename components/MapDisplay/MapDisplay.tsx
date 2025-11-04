@@ -1,6 +1,6 @@
 'use client';
 
-export const Map = ({
+export const MapDisplay = ({
   location = 'Viru väljak 10111 Tallinn, Estonia',
   zoom = 15,
 }: {
