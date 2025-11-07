@@ -1,9 +1,12 @@
 
 
 import './globals.css'; 
-import Header from '@/components/Header/Header'; 
-import Footer from '@/components/Footer/Footer'; 
+import Header from '@/components/Layout/Header/Header'; 
+import Footer from '@/components/Layout/Footer/Footer'; 
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
+import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
+
+import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
 const NAV_LINKS = [
   { name: 'Home', path: '/' },
@@ -25,8 +28,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <StoreProvider>
-
+      <NextAuthProvider>
+        <StoreProvider>
+          
       <body>
         {/* Pass the static data into the Header */}
         <Header 
@@ -35,14 +39,19 @@ export default function RootLayout({
             />
         
         {/* Main content area */}
-        <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main>
-
+        {/* <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main> */}
+        <main className='w-full'> 
+    {children}
+</main>
         {/* Pass the static data into the Footer */}
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 
             />
+            <BackToTopButton />
       </body>
-            </StoreProvider>
+      </StoreProvider>
+      </NextAuthProvider>
+            
     </html>
   );
 }

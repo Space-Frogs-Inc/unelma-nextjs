@@ -1,47 +1,36 @@
-import { getBlogPosts } from "@/lib/strapi";
-import Image from "next/image";
-import type { Blog } from "@/types/blog.types";
+import { getBlogCategories, getBlogPosts } from "@/lib/strapi";
+import BlogSearchAndList from "@/components/Blog/BlogSearchAndList/BlogSearchAndList";
+import PaginationControls from "@/components/BlogPage/Pagination/PaginationControls";
 
-export default async function BlogPage() {
-  const blogs = await getBlogPosts();
+interface BlogPageProps {
+  searchParams: Promise<{ page?: string; search?: string; category?: string; tag?: string }>;
+}
 
-  if (!blogs.length) {
-    return (
-      <div>
-        <h1 className="text-2xl font-semibold">Blog</h1>
-        <p>
-          Failed to fetch blogs.
-        </p>
-      </div>
-    );
-  }
+export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const params = await searchParams;
+  const page = Number(params.page) || 1;
+  const search = params.search || "";
+  const category = params.category || "";
+  const tag = params.tag || "";
+
+  const { data: blogs, meta } = await getBlogPosts(page, 5, search, category, tag);
+  const categories = await getBlogCategories();
+
+  const pagination = meta?.pagination;
 
   return (
     <div>
-      <h1>Blog</h1>
-      {blogs.map((b: Blog) => (
-        <div key={b.id}>
-          <h2>{b.title}</h2>
-          {b.image?.url && (
-            <Image
-              width={100}
-              height={100}
-              alt={b.title}
-              src={`${process.env.STRAPI_URL}${b.image.url}`}
-              unoptimized
-            />
-          )}
-          <p>{b.excerpt}</p>
-          <p>Author: {b.author?.name || "Unknown"}</p>
-          <p>Category: {b.category?.name || "Uncategorized"}</p>
-          <p>
-            Published: {b.publishedDate ? new Date(b.publishedDate).toLocaleDateString() : "Unknown"}
-          </p>
-          <a href={`/blog/${b.slug}`}>
-            Read more
-          </a>
-        </div>
-      ))}
+      <BlogSearchAndList
+        initialBlogs={blogs}
+        strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
+        initialSearch={search}
+        categories={categories}
+        initialCategory={category}
+        initialTag={tag}
+      />
+      {pagination && <PaginationControls pagination={pagination} />}
     </div>
   );
 }
+ 
+ 

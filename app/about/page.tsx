@@ -1,14 +1,14 @@
-import Categorization from '@/components/Categorization/BlogCategorization';
-import ShowMoreButton from '@/components/ShowMoreButton/ShowMoreButton';
-import { mockDataBlogTypes } from '@/components/Categorization/mockDataBlogTypes';
+import Categorization from '@/components/BlogPage/Categorization/BlogCategorization';
+/*import ShowMoreButton from '@/components/Common/ShowMoreButton/ShowMoreButton';*/
+{/*import { mockDataBlogTypes } from '@/components/BlogPage/Categorization/mockDataBlogTypes';*/ }
 
 export default function About() {
   return (
     <div>
       {' '}
       <p>This is about page</p>
-      <Categorization blogs={mockDataBlogTypes} />
-      <ShowMoreButton data={mockDataBlogTypes} />
+      {/*<Categorization blogs={mockDataBlogTypes} />*/}
+      {/*<ShowMoreButton data={mockDataBlogTypes} />*/}
     </div>
   );
 }
