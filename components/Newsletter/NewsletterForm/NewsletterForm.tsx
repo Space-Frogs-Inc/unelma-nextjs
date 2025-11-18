@@ -31,7 +31,7 @@ export default function NewsletterForm() {
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
     };
-
+ 
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
