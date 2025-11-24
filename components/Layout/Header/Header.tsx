@@ -1,72 +1,107 @@
-'use client'; 
+'use client';
 
 import Link from 'next/link';
-import { FC, useState } from 'react'; 
+import { FC, useState } from 'react';
 import Navigation from './Navigation';
 import { HeaderProps } from '@/types/navigation.types';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
+import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/lib/store';
 
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
   const isUserLoggedIn = !!session;
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
+  const pathname = usePathname();
+  const totalItems = useSelector((state: RootState) =>
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+  );
+  const isHome = pathname === '/';
 
   return (
-  
-    <header className="sticky top-0 z-50 bg-white shadow-md">
-      
-      {/* 1. TOP ROW: Newsletter CTA */}
-      <div className="bg-gray-100 text-xs py-2 px-4 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto flex justify-center items-center gap-2">
-          <p className="text-gray-600">
+    <header
+      className={
+        isHome
+          ? 'absolute inset-x-0 top-0 z-20'
+          : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
+      } // temporary solution for header
+    >
+      {/* Top bar, desktop only */}
+      <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white">
+        <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
+          <p className="tracking-widest text-center text-white">
             BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
           </p>
-          <Link href="/#newsletter-signup" className="font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded px-2.5 py-1 transition duration-200">
-            Subscribe
+          <Link
+            href="/newsletter"
+            className="relative inline-flex items-center justify-start overflow-hidden
+             px-4 py-1.5 rounded-xl border-2 border-transparent
+             bg-white text-black
+             transition-colors duration-500 ease-in-out
+             group hover:bg-transparent hover:border-white hover:text-white"
+          >
+            {/* Subtle highlight, doesn't affect shape */}
+            <span
+              className="pointer-events-none w-32 h-32 rotate-45 translate-x-12 -translate-y-2
+               absolute left-0 top-0 bg-white opacity-[3%]"
+            />
+
+            {/* Main animated square – reverse: slides OUT on hover */}
+            <span
+              className="pointer-events-none absolute top-0 left-0 w-48 h-48 -mt-1
+               rotate-45 -translate-x-8 -translate-y-24 bg-white opacity-100
+               transition-transform duration-500 ease-in-out
+               group-hover:-translate-x-56"
+            />
+
+            {/* Text (inherits color from parent) */}
+            <span className="relative w-full text-left font-bold tracking-wider">
+              Subscribe
+            </span>
           </Link>
         </div>
       </div>
-      
-      {/* 2. MAIN NAVIGATION ROW */}
-      <div className="max-w-7xl mx-auto py-3 px-4 lg:px-8 flex items-center justify-between">
-          
-          {/* LEFT: Logo/Brand */}
-          <Link href="/" className="flex items-center text-gray-900 gap-2">
+
+      {/* Main row */}
+      <div className="w-full">
+        <div
+          className="
+            mx-auto max-w-7xl px-4 py-4
+            flex items-center justify-between       
+            md:grid md:grid-cols-3 md:items-center
+          "
+        >
+          {/* Logotype */}
+          <Link href="/" className="" aria-label="Unelma Platforms home">
             <Image
-              src="/unelma.png"
-              alt="Unelma Platforms Logo"
-              width={50}
-              height={50}
-              style={{ objectFit: "contain" }}
+              src="/home-page/unelma-logo-white.png"
+              alt="Unelma logotype"
+              width={120}
+              height={41}
+              className=""
+              priority
             />
-            <h3 className="text-xl font-bold">UNELMA Solutions</h3>
           </Link>
-          
-          {/* MIDDLE: Navigation Component (Desktop) */}
-         
-          <nav className="hidden md:flex grow justify-center w-full p-0 m-0">
-           
-             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
+
+          {/* Navigation*/}
+          <nav className="hidden md:block md:justify-self-center">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </nav>
-          
-          {/* RIGHT: Login/Profile/Logout Buttons (Desktop) */}
-         
-          <ul className="hidden md:flex items-center list-none p-0 m-0 gap-3">
+
+          {/* Authentication links */}
+          <ul className="hidden md:flex md:justify-self-end items-center gap-4">
             {isUserLoggedIn ? (
               <>
                 <li>
-                  <Link href="/profile" className="px-3 py-1.5 border border-transparent text-gray-800 hover:text-blue-600 rounded transition duration-200">
+                  <Link href="/profile" className="text-white hover:opacity-80">
                     Profile
                   </Link>
                 </li>
                 <li>
                   <button
-                    className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
+                    className="inline-flex rounded-lg bg-primary px-3 text-white py-0.5 border-2 border-transparent transition ease-in-out hover:border-white hover:bg-transparent hover:text-white duration-300"
                     onClick={() => signOut({ callbackUrl: '/' })}
                   >
                     Logout
@@ -76,74 +111,91 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             ) : (
               <>
                 <li>
-                  <Link href="/register" className="px-3 py-1.5 border border-gray-400 text-gray-800 rounded hover:border-blue-600 transition duration-200">
-                    Register
+                  <Link
+                    href="/register"
+                    className="text-white-shade-30 font-semibold hover:text-white hover:[text-shadow:0_0_1px_white] transition ease-in-out duration-250"
+                  >
+                    Sign Up
                   </Link>
                 </li>
                 <li>
-                  <Link href="/login" className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200">
-                    Login
+                  <Link
+                    href="/login"
+                    className="relative inline-flex items-center justify-center overflow-hidden
+             rounded-lg bg-primary px-4 py-1 text-white
+             border-2 border-transparent
+             transition-colors duration-300 ease-out
+             hover:border-transparent group"
+                  >
+                    {/* Sliding SVG layer */}
+                    <span
+                      className="absolute inset-0 flex items-center justify-center w-full h-full
+               text-white bg-primary
+               transform -translate-x-full
+               transition-transform duration-300 ease-out
+               group-hover:translate-x-0"
+                    >
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M14 5l7 7m0 0l-7 7m7-7H3"
+                        />
+                      </svg>
+                    </span>
+
+                    {/* Base text sliding out */}
+                    <span
+                      className="absolute flex items-center justify-center w-full h-full
+               text-white
+               transition-transform duration-300 ease-out
+               transform group-hover:translate-x-full"
+                    >
+                      Log In
+                    </span>
+
+                    {/* Spacer to maintain size */}
+                    <span className="relative invisible">Log In</span>
                   </Link>
                 </li>
               </>
             )}
+            {/* Cart Icon */}
+            <li>
+              <Link
+                href="/cart"
+                className="relative flex items-center hover:opacity-80"
+              >
+                <ShoppingCartIcon className="h-6 w-6 text-white" />
+
+                {totalItems > 0 && (
+                  <span
+                    className="
+                    absolute -top-2 -right-2 
+                    bg-pink-500 text-white 
+                    text-xs font-semibold 
+                    px-1.5 py-0.5 rounded-full
+                  "
+                  >
+                    {totalItems}
+                  </span>
+                )}
+              </Link>
+            </li>
           </ul>
 
-          {/* 💥 Hamburger Button for Mobile 💥 */}
-         
-          <button onClick={toggleMenu} className="md:hidden text-gray-800 hover:text-blue-600 p-2 z-50">
-             {isMenuOpen ? (
-                 // Close Icon (X)
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-             ) : (
-                 // Hamburger Icon
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                </svg>
-             )}
-          </button>
-      </div>
-
-      {/* MOBILE MENU PANEL */}
-     
-      {isMenuOpen && (
-          
-          <div className="md:hidden border-t border-gray-200 bg-white shadow-lg pb-4">
-              <nav className="flex flex-col items-start px-4 pt-4 space-y-3">
-                
-                {/* Re-use Navigation with mobileView prop for vertical links */}
-                <Navigation navLinks={navLinks.map(link => ({...link, onClick: closeMenu}))} isUserLoggedIn={isUserLoggedIn} mobileView={true} />
-                
-                {/* Mobile Auth Buttons (styled for column layout) */}
-                <div className="flex flex-col space-y-2 pt-4 w-full">
-                    {isUserLoggedIn ? (
-                        <>
-                            <Link href="/profile" onClick={closeMenu} className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300">
-                                Profile
-                            </Link>
-                            <button
-                                className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-                                onClick={() => { signOut({ callbackUrl: '/' }); closeMenu(); }}
-                            >
-                                Logout
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <Link href="/register" onClick={closeMenu} className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300">
-                                Register
-                            </Link>
-                            <Link href="/login" onClick={closeMenu} className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                                Login
-                            </Link>
-                        </>
-                    )}
-                </div>
-              </nav>
+          {/* Mobile hamburger */}
+          <div className="md:hidden">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </div>
-      )}
+        </div>
+      </div>
     </header>
   );
 };

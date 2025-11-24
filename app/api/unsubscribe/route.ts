@@ -1,10 +1,19 @@
 import { validateUnSubscribe } from '@/lib/unsubscribeValidation';
 import { NewsletterFormValues, UserResponse } from '@/types/contact.types';
+import ratelimit from '@/lib/security/rateLimit';
+import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
-export async function PATCH(req: Request) {
+
+
+const unsubscribeHandler = async (req: Request) => {
   try {
-    const body: NewsletterFormValues = await req.json();
+    const body: NewsletterFormValues & { website?: string, timeStamp?: string } = await req.json();
     const { email = '' } = body;
+    if (body.website) return new Response(null, { status: 204 });
+
+        if (!checkHoneypotTimestamp(body.timeStamp)) {
+      return new Response(null, { status: 204 });
+    }
 
     const error = validateUnSubscribe(body);
     if (error) {
@@ -82,4 +91,9 @@ export async function PATCH(req: Request) {
       },
     );
   }
-}
+};
+
+export const PATCH: (req: Request) => Promise<Response> = ratelimit(
+  10,
+  60_000,
+)(unsubscribeHandler);

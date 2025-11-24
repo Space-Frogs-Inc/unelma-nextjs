@@ -41,7 +41,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
   const categories = await getProductCategories();
 
   return (
-    <div className="m-10">
+    <div className="min-h-screen">
       <ProductSearchAndList
         initialProducts={products}
         strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
@@ -56,4 +56,3 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     </div>
   );
 }
-

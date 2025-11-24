@@ -1,118 +1,174 @@
-'use client'; 
+'use client';
 
 import Link from 'next/link';
-import { FC } from 'react';
-import SocialmediaLinks from '../../Common/SocialmediaLinks/SocialmediaLinks';
 import Image from 'next/image';
-// import { useMediaQuery } from '@/hooks/useMediaQuery'; 
+import { FC } from 'react';
 
 interface FooterProps {
   copyrightHolder: string;
 }
 
-// Mock data (omitted for brevity)
-const contactLinks = [ 
-  { name: 'About Us', href: '/about' },
+const contactLinks = [
+  { name: 'About Unelma', href: '/about' },
   { name: 'Partners', href: '/partners' },
-  { name: 'For Business', href: '/business' },
+  { name: 'For business', href: '/business' },
   { name: 'Careers', href: '/careers' },
 ];
-const resourceLinks = [ 
-  { name: 'Help Center', href: '/help' },
-  { name: 'Privacy & Terms', href: '/privacy' },
+
+const resourceLinks = [
+  { name: 'Help center', href: '/help' },
+  { name: 'Privacy & terms', href: '/privacy' },
 ];
-const accountLinks = [ 
-  { name: 'Create an Account', href: '/register' },
+
+const accountLinks = [
+  { name: 'Create account', href: '/register' },
   { name: 'Sign In', href: '/signin' },
-  { name: 'Android App', href: '/android' },
-  { name: 'iOS App', href: '/ios' },
-  { name: 'Unsubscribe', href: '/unsubscribe'},
+  { name: 'Android app', href: '/android' },
+  { name: 'iOS app', href: '/ios' },
+];
+
+const socialLinks = [
+  {
+    name: 'Facebook',
+    href: '#',
+    src: '/footer/face.svg',
+  },
+  {
+    name: 'Instagram',
+    href: '#',
+    src: '/footer/insta.svg',
+  },
+  {
+    name: 'X',
+    href: '#',
+    src: '/footer/x.svg',
+  },
 ];
 
 const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
-  const currentYear = new Date().getFullYear();
-  // const isLargeScreen = useMediaQuery('(min-width: 1024px)'); // Not strictly needed for rendering but good for debugging
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="w-full bg-gray-900 text-white flex flex-col items-center py-12 md:py-16">
-      
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
-        
-        {/*Default grid is 3 columns, Desktop is 5 columns*/}
-        <div 
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-10 gap-x-6 pb-10 border-b border-gray-700
-                     lg:gap-x-8"
-        >
-          
-       
-          <div className="flex flex-col items-start col-span-2 sm:col-span-3 lg:col-span-1">
+    <footer className="w-full bg-white text-gray-600 border-t border-gray-300">
+      <div className="w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14">
+        {/* Mobile: 3 cols, Desktop: 5 cols (same layout as before) */}
+        <div className="grid gap-y-10 gap-x-8 grid-cols-3 md:grid-cols-5">
+          {/* Logo + socials + copyright 
+              Mobile: 2nd row, spans 2 cols
+              Desktop: 1st column (same as before)
+          */}
+          <div className="order-4 col-span-2 md:col-span-1 md:order-1 flex flex-col items-start">
             <Image
-              src="/unelma.png" 
-              alt="Company Logo"
-              width={60}
-              height={60}
-              className="mb-4 w-auto h-auto"
+              src="/footer/unelma.png"
+              width={140}
+              height={50}
+              alt="Unelma Platforms logo"
+              className="mb-4 h-auto w-auto"
             />
-            <div className="mb-6">
-                <SocialmediaLinks style={{ height: 40 }} />
+
+            <div className="flex items-center gap-3 mb-4">
+              {socialLinks.map(social => (
+                <Link key={social.name} href={social.href}>
+                  <Image
+                    src={social.src}
+                    alt={social.name}
+                    width={22}
+                    height={22}
+                    className="opacity-90 hover:opacity-100 transition"
+                  />
+                </Link>
+              ))}
             </div>
+
+            <p className="text-xs md:text-[11px] leading-relaxed">
+              Copyright &copy; {year} by {copyrightHolder}.
+              <br />
+              All rights reserved.
+            </p>
           </div>
-          
-       
-          <div className="flex flex-col">
-              <h4 className="text-lg font-semibold mb-4 text-blue-400">Address</h4>
-              <p className="text-gray-400 text-sm"> 
-              Unelma Platforms OÜ, <br />
-              Tallinn, Estonia region 10111, <br />
-              Estonia. Company <br />
+
+          {/* Address 
+              Mobile: 1st row, 1st col
+              Desktop: 2nd column (same as before)
+          */}
+          <div className="order-1 md:order-2 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Address
+            </h4>
+            <p className="text-xs md:text-[11px] leading-relaxed">
+              Unelma Platforms OÜ,
+              <br />
+              Tallinn, Estonia region 10111,
+              <br />
+              Estonia. Company
+              <br />
               Registry code: 16069962
-              </p>
+            </p>
           </div>
 
-          
-          <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4 text-blue-400">Contact</h4>
-            <nav className="flex flex-col space-y-2">
-              {accountLinks.map((link) => (
-                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors text-sm">
+          {/* Contact us 
+              Mobile: 1st row, 2nd col
+              Desktop: 3rd column (same as before)
+          */}
+          <div className="order-2 md:order-3 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Contact us
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+              {accountLinks.map(link => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="hover:text-black transition"
+                >
                   {link.name}
                 </Link>
               ))}
             </nav>
           </div>
 
-         
-          <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4 text-blue-400">Company</h4>
-            <nav className="flex flex-col space-y-2">
-              {contactLinks.map((link) => (
-                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors text-sm">
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          
-          <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4 text-blue-400">Resources</h4>
-            <nav className="flex flex-col space-y-2">
-              {resourceLinks.map((link) => (
-                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors text-sm">
+          {/* Company 
+              Mobile: 1st row, 3rd col
+              Desktop: 4th column (same as before)
+          */}
+          <div className="order-3 md:order-4 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Company
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+              {contactLinks.map(link => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="hover:text-black transition"
+                >
                   {link.name}
                 </Link>
               ))}
             </nav>
           </div>
 
+          {/* Resources 
+              Mobile: 2nd row, last col (after logo block)
+              Desktop: 5th column (same as before)
+          */}
+          <div className="order-5 md:order-5 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Resources
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+              {resourceLinks.map(link => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="hover:text-black transition"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
-
-       
-        <div className="text-center pt-8">
-          <p className="text-sm text-gray-400">
-              &copy; {currentYear} {copyrightHolder}. All rights reserved.
-          </p>
-        </div>
-        
       </div>
     </footer>
   );

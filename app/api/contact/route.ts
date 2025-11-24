@@ -1,16 +1,34 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
+import ratelimit from '@/lib/security/rateLimit';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
-export async function POST(req: Request) {
+// import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+
+
+const routeHandler = async (req: Request) => {
   try {
-    const body: ContactFormValues = await req.json();
+    const body: ContactFormValues & { unelma?: string; timeStamp?: string } =
+      await req.json();
+
+    if (body.unelma) return new Response(null, { status: 204 });
+
+    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
+      return new Response(null, { status: 204 });
+    }*/
 
     const error = validateContact(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
 
-    const { name = '', email = '', phone = '', message = '', date = new Date().toISOString() } = body;
+    const {
+      name = '',
+      email = '',
+      phone = '',
+      message = '',
+      date = new Date().toISOString(),
+    } = body;
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
 
     if (!apiEndpoint) {
@@ -52,6 +70,8 @@ export async function POST(req: Request) {
       );
     }
 
+    // await sendContactConfirmation(email, name); // this line is for the confirm email
+
     return new Response(
       JSON.stringify({
         message:
@@ -69,4 +89,9 @@ export async function POST(req: Request) {
       },
     );
   }
-}
+};
+
+export const POST: (req: Request) => Promise<Response> = ratelimit(
+  10,
+  60_000,
+)(routeHandler);

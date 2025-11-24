@@ -4,11 +4,20 @@ import {
   UserResponse,
   ResponseMessage,
 } from '@/types/contact.types';
+import ratelimit from '@/lib/security/rateLimit';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
-export async function POST(req: Request) {
+
+
+const subscribeHandler = async (req: Request) => {
   try {
-    const body: NewsletterFormValues = await req.json();
+    const body: NewsletterFormValues & { homepage?: string, timeStamp?: string } = await req.json();
     const { name = '', email = '', source = '' } = body;
+    if (body.homepage) return new Response(null, { status: 204 });
+
+       // if (!checkHoneypotTimestamp(body.timeStamp)) {
+     // return new Response(null, { status: 204 });
+  //  }
 
     const error = validateNewsletter(body);
     if (error) {
@@ -80,7 +89,7 @@ export async function POST(req: Request) {
           body: JSON.stringify({
             EMAIL: email,
             NAME: name,
-            SOURCE: source, // check 
+            SOURCE: source, // check
             //FIND: source
             list_uid: listUid,
             status: 'subscribed',
@@ -118,4 +127,9 @@ export async function POST(req: Request) {
       },
     );
   }
-}
+};
+
+export const POST: (req: Request) => Promise<Response> = ratelimit(
+  10,
+  60_000,
+)(subscribeHandler);

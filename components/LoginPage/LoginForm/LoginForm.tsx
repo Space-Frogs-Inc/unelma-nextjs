@@ -5,7 +5,7 @@ import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signInFormSchema } from '@/lib/schemas/user.schema';
-import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner'; // если у тебя уже есть
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
 export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
@@ -14,6 +14,7 @@ export default function LoginForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     setLoading(true);
     setError(null);
 
@@ -35,43 +36,64 @@ export default function LoginForm() {
     });
 
     setLoading(false);
-
     if (res?.error) {
       setError(res.error);
     } else {
-      router.push('/profile');
+      router.push('/');
     }
   };
 
   return (
-    <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10 text-gray-800">Login to Your Account</h2>
+    <div
+      className="
+        w-full max-w-md 
+        bg-[#0e2839] text-white 
+        rounded-xl shadow-lg
+        p-6 sm:p-8 md:p-10 
+      "
+    >
 
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
-      >
-        <label htmlFor="username">Username</label>
-        <input
-          type="text"
-          name="username"
-          placeholder="Your username"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
-        />
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
 
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          name="password"
-          placeholder="••••••••"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
-        />
+        <div>
+          <label htmlFor="username" className="text-sm text-gray-200">
+            Username
+          </label>
+          <input
+            type="text"
+            name="username"
+            placeholder="Your username"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
+          />
+        </div>
+
+        <div>
+          <label htmlFor="password" className="text-sm text-gray-200">
+            Password
+          </label>
+          <input
+            type="password"
+            name="password"
+            placeholder="••••••••"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
+          />
+        </div>
 
         <div className="flex items-center gap-2">
           <input type="checkbox" id="remember" className="h-4 w-4" />
-          <label htmlFor="remember" className="text-sm text-gray-700">
+          <label htmlFor="remember" className="text-sm text-gray-300">
             Remember Me
           </label>
         </div>
@@ -79,17 +101,22 @@ export default function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-md bg-blue-600 text-white p-4 hover:bg-blue-700 transition flex justify-center"
+          className="
+            w-full py-3 px-5 
+            bg-primary text-white font-semibold 
+            rounded-lg hover:bg-[#256c9d] 
+            transition flex justify-center
+          "
         >
           {loading ? <LoadingSpinner size="small" color="#fff" /> : 'Sign In'}
         </button>
 
         {error && (
-          <p className="text-red-500 text-center mt-2 text-sm">{error}</p>
+          <p className="text-red-400 text-center text-sm">{error}</p>
         )}
       </form>
 
-      <div className="flex flex-col items-center mt-4 text-blue-700 text-sm gap-1">
+      <div className="mt-6 flex flex-col items-center text-sm text-gray-300 gap-1">
         <Link href="/register" className="hover:underline">
           Create New Account?
         </Link>
