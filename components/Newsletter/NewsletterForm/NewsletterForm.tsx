@@ -28,11 +28,12 @@ export default function NewsletterForm() {
 
     setError(null);
 
-    /*const formEntries = Object.fromEntries(
+    // Honeypot (still works because the field exists in the form)
+    const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-*/
+
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
@@ -85,9 +86,7 @@ export default function NewsletterForm() {
       <div className="w-full max-w-5xl mx-auto px-4">
         <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
           <div className="flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
-            <p className="text-lg text-white mb-5">
-              {t('introSmall')}
-            </p>
+            <p className="text-lg text-white mb-5">{t('introSmall')}</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
               {t('introHeading')}
@@ -102,6 +101,7 @@ export default function NewsletterForm() {
               className="w-full flex flex-col gap-4"
             >
               <fieldset disabled={loading} className="flex flex-col gap-4">
+                {/* Honeypot */}
                 <input
                   type="hidden"
                   name="unelma"
@@ -109,13 +109,17 @@ export default function NewsletterForm() {
                   tabIndex={-1}
                   autoComplete="off"
                 />
-                {/* <input
+
+                {/* If you ever want timestamp back, do this: */}
+                {/* 
+                <input
                   type="hidden"
                   name="timeStamp"
                   value={Date.now()}
                   autoComplete="off"
                   tabIndex={-1}
                 />
+                */}
 
                 <label htmlFor="newsletterName" className="text-white text-sm">
                   {t('labelName')}{' '}
@@ -185,9 +189,7 @@ export default function NewsletterForm() {
                   <option value="Social media">
                     {t('sourceSocialMedia')}
                   </option>
-                  <option value="Friend">
-                    {t('sourceFriend')}
-                  </option>
+                  <option value="Friend">{t('sourceFriend')}</option>
                 </select>
 
                 <div className="flex flex-col items-center mt-4">
