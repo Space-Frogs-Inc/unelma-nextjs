@@ -13,7 +13,7 @@ export default function ContactInfo() {
       {/* EMAIL */}
       <section className={card}>
         <Image
-          src="/iconMail.png"
+          src="/icons/email.svg"
           alt="Mail icon"
           width={24}
           height={24}
@@ -28,7 +28,7 @@ export default function ContactInfo() {
       {/* PHONE */}
       <section className={card}>
         <Image
-          src="/icon.svg"
+          src="/icons/phone.svg"
           alt="Phone icon"
           width={24}
           height={24}
@@ -47,7 +47,7 @@ export default function ContactInfo() {
       {/* HOURS */}
       <section className={card}>
         <Image
-          src="/icon.svg"
+          src="/icons/clock.svg"
           alt="Clock icon"
           width={24}
           height={24}
