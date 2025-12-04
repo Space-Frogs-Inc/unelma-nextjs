@@ -262,6 +262,34 @@
   "location2": "Espoo, FI",
   "location3": "CO, US",
   "location4": "Chitwan, NP"
+},
+
+"Login": {
+  "title": "Welcome Back",
+  "labelUsername": "Username",
+  "placeholderUsername": "Your username",
+  "labelPassword": "Password",
+  "rememberMe": "Remember Me",
+  "submit": "Sign In",
+  "createAccount": "Create New Account?",
+  "forgotPassword": "Forgot Password?"
+},
+
+  "Auth": {
+    "signUpTitle": "Create Your Account",
+    "name": "Name",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "placeholderName": "John Doe",
+    "placeholderUsername": "Choose a username",
+    "placeholderEmail": "you@email.com",
+    "placeholderPassword": "••••••••",
+    "placeholderPasswordConfirm": "••••••••",
+    "submit": "Sign Up",
+    "alreadyHaveAccount": "Already have an account?"
+  }
 }
 
 
@@ -277,4 +305,7 @@
 
 
 
-}
+
+
+
+

@@ -260,6 +260,35 @@
   "location2": "Espoo, Suomi",
   "location3": "CO, Yhdysvallat",
   "location4": "Chitwan, Nepal"
+},
+
+"Login": {
+  "title": "Tervetuloa takaisin",
+  "labelUsername": "Käyttäjätunnus",
+  "placeholderUsername": "Käyttäjätunnuksesi",
+  "labelPassword": "Salasana",
+  "rememberMe": "Muista minut",
+  "submit": "Kirjaudu sisään",
+  "createAccount": "Luo uusi tili",
+  "forgotPassword": "Unohditko salasanasi?"
+},
+
+  "Auth": {
+    "signUpTitle": "Luo uusi käyttäjätili",
+    "name": "Nimi",
+    "username": "Käyttäjätunnus",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "confirmPassword": "Vahvista salasana",
+    "placeholderName": "Matti Meikäläinen",
+    "placeholderUsername": "Valitse käyttäjätunnus",
+    "placeholderEmail": "sinä@sähköposti.com",
+    "placeholderPassword": "••••••••",
+    "placeholderPasswordConfirm": "••••••••",
+    "submit": "Rekisteröidy",
+    "alreadyHaveAccount": "Onko sinulla jo tili?"
+  }
+  
 }
 
 
@@ -275,4 +304,6 @@
 
 
 
-}
+
+
+
