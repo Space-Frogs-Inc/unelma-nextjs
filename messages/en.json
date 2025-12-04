@@ -191,7 +191,82 @@
   },
 
   "copyrightAllRightsReserved": "All rights reserved."
+},
+
+"About": {
+  "hero": {
+    "alt": "Tech desk with smart speaker and magazine",
+    "line1": "Transforming Tomorrow with",
+    "line2": "Next-Generation Tech Solutions"
+  },
+
+  "aboutUs": {
+    "title": "About Us",
+    "p1": "Arrange an appointment with our technology professionals to fully leverage your digital capabilities.",
+    "p2": "Our team is ready to deliver strategic, tailored recommendations that support your organizational goals.",
+    "cta": "Learn more"
+  },
+
+  "aboutCompany": {
+    "title": "About our Company",
+    "p1": "We lead with technological innovation, delivering advanced solutions that enhance efficiency and elevate every part of your business. Our expert team provides robust, dependable, and customized technology services designed to meet each client’s unique requirements.",
+    "p2": "Driven by technological innovation, we deliver cutting-edge solutions that boost efficiency and performance across your business. Our specialists ensure every service is strong, reliable, and tailored to your specific needs.",
+    "p3": "As a leader in technological innovation, we are committed to offering state-of-the-art solutions that promote efficiency and excellence throughout your organization. Our experienced professionals deliver reliable, resilient, and customized technology services aligned with the distinct needs of our clients.",
+    "cta": "Learn more",
+    "imgAlt": "Company image"
+  },
+
+  "identity": {
+    "title": "Our Identity",
+    "p1": "Our identity is defined by innovation, integrity, and a commitment to excellence. We are a team of dedicated professionals who share a passion for advancing digital transformation and helping organizations succeed in a rapidly evolving technological world.",
+    "p2": "We believe progress comes from curiosity, collaboration, and a willingness to challenge convention. This mindset drives us to explore new possibilities, refine our craft, and deliver solutions that are both forward-thinking and reliable. Every project we undertake reflects our focus on quality, precision, and long-term impact.",
+    "p3": "Above all, we see ourselves as partners in your progress—committed to empowering your organization with technology that enhances performance, strengthens resilience, and opens pathways to new opportunities.",
+    "cta": "Learn more",
+    "imgAlt": "Identity image",
+    "bgAlt": "Abstract background"
+  }
+},
+
+"Contact": {
+  "heroTitle": "We would love to hear from you!",
+  "keepInTouch": "Keep In Touch"
+},
+
+"ContactForm": {
+  "labelName": "Your Name",
+  "placeholderName": "Name",
+  "labelEmail": "Your Email",
+  "placeholderEmail": "your@email.com",
+  "labelPhone": "Phone Number",
+  "optional": "(optional)",
+  "placeholderPhone": "+1234567890",
+  "labelMessage": "Message",
+  "placeholderMessage": "How can we help?",
+  "submit": "Send Message",
+  "errorCaptcha": "Please complete the CAPTCHA",
+  "errorGeneric": "Something went wrong.",
+  "errorTryAgain": "Something went wrong. Try again!",
+  "success": "Message sent successfully!"
+},
+
+"ContactInfo": {
+  "emailTitle": "Email us",
+  "phoneTitle": "Phone us",
+  "hoursTitle": "Hours",
+  "locationsTitle": "Locations",
+
+  "hoursRange": "Mon – Fri",
+  "hoursTime": "10AM – 5PM",
+
+  "location1": "Tallinn, EE",
+  "location2": "Espoo, FI",
+  "location3": "CO, US",
+  "location4": "Chitwan, NP"
 }
+
+
+
+
 
 
 

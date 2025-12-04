@@ -70,7 +70,7 @@
   "cta": "Lue lisää"
 },
 "Testimonials": {
-  "title": "Yli 1 miljoona tyytyväistä käyttäjää",
+  "title": "Yli 1 miljoonaa tyytyväistä käyttäjää",
   "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa – Unelman avulla.",
   "stat1": {
     "title": "30 päivää",
@@ -189,7 +189,82 @@
   },
 
   "copyrightAllRightsReserved": "Kaikki oikeudet pidätetään."
+},
+
+"About": {
+  "hero": {
+    "alt": "Tekninen työpöytä, älykaiutin ja lehti",
+    "line1": "Rakennamme huomista",
+    "line2": "seuraavan sukupolven teknologiaratkaisuilla"
+  },
+
+  "aboutUs": {
+    "title": "Meistä",
+    "p1": "Sovi tapaaminen asiantuntijoidemme kanssa ja hyödynnä digitaalinen potentiaalisi täysimääräisesti.",
+    "p2": "Tiimimme on valmis tarjoamaan strategisia, räätälöityjä suosituksia, jotka tukevat organisaatiosi tavoitteita.",
+    "cta": "Lue lisää"
+  },
+
+  "aboutCompany": {
+    "title": "Tietoa yrityksestämme",
+    "p1": "Johdamme teknologista kehitystä toimittamalla kehittyneitä ratkaisuja, jotka tehostavat toimintaa ja tukevat liiketoimintaa kokonaisvaltaisesti. Asiantuntijamme tarjoavat luotettavia ja räätälöityjä teknologiapalveluja jokaisen asiakkaan tarpeisiin.",
+    "p2": "Teknologinen innovaatio on toimintamme ytimessä. Toimitamme moderneja ratkaisuja, jotka parantavat tehokkuutta ja suorituskykyä koko organisaatiossa. Varmistamme, että palvelumme ovat vahvoja, luotettavia ja juuri sinun tilanteeseesi sopivia.",
+    "p3": "Teknologisen innovaation edelläkävijänä olemme sitoutuneet tarjoamaan huippuluokan ratkaisuja, jotka tukevat tehokkuutta ja laatua organisaatiosi kaikilla osa-alueilla. Kokeneet ammattilaisemme tuottavat kestäviä ja räätälöityjä palveluja asiakkaidemme yksilöllisiin tarpeisiin.",
+    "cta": "Lue lisää",
+    "imgAlt": "Yrityskuva"
+  },
+
+  "identity": {
+    "title": "Identiteettimme",
+    "p1": "Identiteettiämme määrittävät innovaatio, rehellisyys ja tinkimätön laatu. Olemme asiantuntijatiimi, jota yhdistää halu edistää digitaalista muutosta ja auttaa organisaatioita menestymään nopeasti muuttuvassa teknologiaympäristössä.",
+    "p2": "Uskomme, että kehitys syntyy uteliaisuudesta, yhteistyöstä ja rohkeudesta kyseenalaistaa totuttua. Tämä ajattelutapa ohjaa meitä etsimään uusia mahdollisuuksia, hiomaan tekemistämme ja luomaan ratkaisuja, jotka ovat sekä edistyksellisiä että luotettavia.",
+    "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin – tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
+    "cta": "Lue lisää",
+    "imgAlt": "Identiteettikuva",
+    "bgAlt": "Abstrakti tausta"
+  }
+},
+
+"Contact": {
+  "heroTitle": "Haluaisimme kuulla sinusta!",
+  "keepInTouch": "Pidetään yhteyttä"
+},
+
+"ContactForm": {
+  "labelName": "Nimesi",
+  "placeholderName": "Nimi",
+  "labelEmail": "Sähköpostisi",
+  "placeholderEmail": "sinun@sähköposti.fi",
+  "labelPhone": "Puhelinnumero",
+  "optional": "(vapaaehtoinen)",
+  "placeholderPhone": "+358123456789",
+  "labelMessage": "Viesti",
+  "placeholderMessage": "Kuinka voimme auttaa?",
+  "submit": "Lähetä viesti",
+  "errorCaptcha": "Täytä CAPTCHA-varmistus",
+  "errorGeneric": "Jotain meni vikaan.",
+  "errorTryAgain": "Jotain meni vikaan. Yritä uudelleen!",
+  "success": "Viesti lähetetty onnistuneesti!"
+},
+
+"ContactInfo": {
+  "emailTitle": "Lähetä sähköpostia",
+  "phoneTitle": "Soita meille",
+  "hoursTitle": "Aukioloajat",
+  "locationsTitle": "Sijainnit",
+
+  "hoursRange": "Ma – Pe",
+  "hoursTime": "10–17",
+
+  "location1": "Tallinna, Viro",
+  "location2": "Espoo, Suomi",
+  "location3": "CO, Yhdysvallat",
+  "location4": "Chitwan, Nepal"
 }
+
+
+
+
 
 
 
