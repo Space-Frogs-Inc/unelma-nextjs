@@ -11,7 +11,7 @@ import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
-const SUPPORTED_LOCALES = ['en', 'fi'] as const;
+const SUPPORTED_LOCALES = ['en', 'fi', 'ru'] as const;
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 type LocaleLayoutProps = {
