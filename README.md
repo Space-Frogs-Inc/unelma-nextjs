@@ -9,7 +9,7 @@ The project was also an opportunity to gain hands-on experience in teamwork and 
 
 ### 🔗 Repositories
 - 🤖 Chatbot: https://github.com/Space-Frogs-Inc/unelma-chatbot
-- 🧠 Backend (Strapi): https://github.com/Space-Frogs-Inc/unelma-backend
+- 🧠 Backend (Strapi): https://github.com/HuttunenBe/unelmaPlatforms-backend
 - 🎨 Frontend (Next.js): https://github.com/Space-Frogs-Inc/unelma-nextjs
 
 ---
